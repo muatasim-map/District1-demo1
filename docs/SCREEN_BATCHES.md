@@ -4,9 +4,18 @@ The React PWA covers 01–57 using [the current route registry](../src/navigatio
 
 Open stateful screens from their parent flow. A fresh deep link into checkout, an entry pass or a booking change may require a draft, a paid booking or a selected session.
 
+Route guards to expect when testing:
+
+- `#verification`, `#profile` and `#welcome` return to `#sign-in` unless the sign-in flow has started.
+- Routes marked `auth: true` in the registry (membership checkout, activation, card, usage, renew and invoice; edit profile, change number and notification settings) need a signed-in session.
+- `#booking-confirmed`, `#entry-pass` and `#invoice` show a "paid bookings only" notice until a payment completes.
+- `#repeat-weekly` and `#review-weekly` ask for a Padel time first if no slot is selected.
+
+The [design audit](DESIGN_AUDIT.md) lists each batch's artwork file, what has been checked against Stitch, and the deliberate differences to keep.
+
 ## 01–09 · Onboarding
 
-[Feature implementation](../src/features/onboarding/OnboardingScreens.jsx)
+[Feature implementation](../src/features/onboarding/OnboardingScreens.tsx)
 
 | Frame | Screen | Hash route |
 |---|---|---|
@@ -24,7 +33,7 @@ Check invalid and valid OTP, terms gating, guest entry and the single highlighte
 
 ## 10–14 · Discovery
 
-[Feature implementation](../src/sports.jsx)
+[Feature implementation](../src/features/sports/index.tsx)
 
 | Frame | Screen | Hash route |
 |---|---|---|
@@ -38,7 +47,7 @@ Compare signed-in and guest Home. Open each sport, test gallery and notes, and v
 
 ## 15–22 · Availability and recurring
 
-[Feature implementation](../src/booking.jsx)
+[Feature implementation](../src/features/booking/index.tsx)
 
 | Frame | Screen | Hash route |
 |---|---|---|
@@ -55,7 +64,7 @@ Switch Padel Day, Week and List with a selection. Close the calendar back to its
 
 ## 23–31 · Checkout and documents
 
-[Feature implementation](../src/checkout.jsx)
+[Feature implementation](../src/features/checkout/index.tsx)
 
 | Frame | Screen | Hash route |
 |---|---|---|
@@ -73,7 +82,7 @@ Pay for a single and a recurring booking. Verify references, slot details, total
 
 ## 32–38 · My Games and booking changes
 
-[Feature implementation](../src/games.jsx)
+[Feature implementation](../src/features/games/index.tsx)
 
 | Frame | Screen | Hash route |
 |---|---|---|
@@ -89,7 +98,7 @@ Check Upcoming, Completed and Cancelled. Open booking details, reschedule a fres
 
 ## 39–47 · Arena Pro
 
-[Feature implementation](../src/membership.jsx)
+[Feature implementation](../src/features/membership/index.tsx)
 
 | Frame | Screen | Hash route |
 |---|---|---|

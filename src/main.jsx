@@ -11,7 +11,7 @@ import '@fontsource/exo/latin-500.css'
 import '@fontsource/exo/latin-700.css'
 import './style.css'
 import { applyTokens } from './design/web/applyTokens'
-import { App } from './app/App.jsx'
+import { App } from './app/App'
 
 applyTokens()
-createRoot(document.getElementById('root')).render(<App/>)
+createRoot(document.getElementById('root')).render(<App />)

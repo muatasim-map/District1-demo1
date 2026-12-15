@@ -16,7 +16,9 @@ let current: Lang = 'en'
 export const LANGS: readonly Lang[] = ['en', 'ar']
 export const isLang = (value: unknown): value is Lang => value === 'en' || value === 'ar'
 export const getLang = (): Lang => current
-export const setLang = (lang: Lang) => { current = lang }
+export const setLang = (lang: Lang) => {
+  current = lang
+}
 export const dirOf = (lang: Lang = current): Dir => (lang === 'ar' ? 'rtl' : 'ltr')
 export const isRtl = () => current === 'ar'
 
@@ -32,14 +34,19 @@ function lookup(tree: Tree, key: string): string | undefined {
   return typeof node === 'string' ? node : undefined
 }
 
-const fill = (text: string, vars?: Vars) => vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match)) : text
+const fill = (text: string, vars?: Vars) =>
+  vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match)) : text
 
 // t('profile.title'), t('games.sessions', { count: 3 }) picks a plural form when the key is an object.
 export function t(key: string, vars?: Vars): string {
   const dict = dictionaries[current]
   if (vars && typeof vars.count === 'number') {
     const rule = new Intl.PluralRules(current === 'ar' ? 'ar' : 'en').select(vars.count)
-    const plural = lookup(dict, key + '.' + rule) ?? lookup(dict, key + '.other') ?? lookup(en, key + '.' + rule) ?? lookup(en, key + '.other')
+    const plural =
+      lookup(dict, key + '.' + rule) ??
+      lookup(dict, key + '.other') ??
+      lookup(en, key + '.' + rule) ??
+      lookup(en, key + '.other')
     if (plural) return fill(plural, vars)
   }
   const text = lookup(dict, key) ?? lookup(en, key)
@@ -53,10 +60,13 @@ export function t(key: string, vars?: Vars): string {
 // Like t(), but placeholders can be React nodes (links inside a sentence), so word order
 // stays correct in every language: tNodes('auth.agree', { terms: <button/> }).
 export function tNodes(key: string, nodes: Record<string, ReactNode>, vars?: Vars): ReactNode[] {
-  return t(key, vars).split(/(\{\w+\})/).filter(Boolean).map((part, i) => {
-    const name = /^\{(\w+)\}$/.exec(part)?.[1]
-    return name && name in nodes ? createElement(Fragment, { key: i }, nodes[name]) : part
-  })
+  return t(key, vars)
+    .split(/(\{\w+\})/)
+    .filter(Boolean)
+    .map((part, i) => {
+      const name = /^\{(\w+)\}$/.exec(part)?.[1]
+      return name && name in nodes ? createElement(Fragment, { key: i }, nodes[name]) : part
+    })
 }
 
 // True when a key exists (used for optional per-item copy).
@@ -65,6 +75,11 @@ export const has = (key: string) => lookup(dictionaries[current], key) !== undef
 // Keep left-to-right runs (times, references, phone numbers) in order inside Arabic text.
 export const ltr = (text: string | number) => (current === 'ar' ? '⁦' + text + '⁩' : String(text))
 
-export interface I18n { lang: Lang; dir: Dir; t: typeof t; setLanguage: (lang: Lang) => void }
+export interface I18n {
+  lang: Lang
+  dir: Dir
+  t: typeof t
+  setLanguage: (lang: Lang) => void
+}
 export const I18nContext = createContext<I18n>({ lang: 'en', dir: 'ltr', t, setLanguage: () => {} })
 export const useI18n = () => useContext(I18nContext)

@@ -5,7 +5,11 @@
 export type StorageArea = 'session' | 'local'
 
 const area = (kind: StorageArea): Storage | null => {
-  try { return kind === 'local' ? globalThis.localStorage : globalThis.sessionStorage } catch { return null }
+  try {
+    return kind === 'local' ? globalThis.localStorage : globalThis.sessionStorage
+  } catch {
+    return null
+  }
 }
 
 // Synchronous JSON storage. Native replacement: a hydrated AsyncStorage cache.
@@ -14,13 +18,23 @@ export const storage = {
     try {
       const raw = area(kind)?.getItem(key)
       return raw ? (JSON.parse(raw) as T) : fallback
-    } catch { return fallback }
+    } catch {
+      return fallback
+    }
   },
   write(key: string, value: unknown, kind: StorageArea = 'session'): void {
-    try { area(kind)?.setItem(key, JSON.stringify(value)) } catch { /* The value stays in memory. */ }
+    try {
+      area(kind)?.setItem(key, JSON.stringify(value))
+    } catch {
+      /* The value stays in memory. */
+    }
   },
   remove(key: string, kind: StorageArea = 'session'): void {
-    try { area(kind)?.removeItem(key) } catch { /* Nothing stored. */ }
+    try {
+      area(kind)?.removeItem(key)
+    } catch {
+      /* Nothing stored. */
+    }
   },
 }
 
@@ -30,7 +44,10 @@ export type ShareResult = 'shared' | 'copied' | 'cancelled' | 'unavailable'
 export async function shareText(title: string, text: string, url?: string): Promise<ShareResult> {
   const nav = globalThis.navigator
   try {
-    if (nav?.share) { await nav.share({ title, text, url }); return 'shared' }
+    if (nav?.share) {
+      await nav.share({ title, text, url })
+      return 'shared'
+    }
   } catch (error) {
     if ((error as Error)?.name === 'AbortError') return 'cancelled'
   }
@@ -38,7 +55,12 @@ export async function shareText(title: string, text: string, url?: string): Prom
 }
 
 export async function copyText(text: string): Promise<boolean> {
-  try { await globalThis.navigator.clipboard.writeText(text); return true } catch { return false }
+  try {
+    await globalThis.navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    return false
+  }
 }
 
 // Share a generated file (PDF). Returns false when the platform cannot share files.
@@ -46,7 +68,10 @@ export async function shareFile(title: string, blob: Blob, filename: string): Pr
   const file = new File([blob], filename, { type: blob.type })
   const nav = globalThis.navigator
   if (!nav?.canShare?.({ files: [file] })) return 'unavailable'
-  try { await nav.share({ title, files: [file] }); return 'shared' } catch (error) {
+  try {
+    await nav.share({ title, files: [file] })
+    return 'shared'
+  } catch (error) {
     return (error as Error)?.name === 'AbortError' ? 'cancelled' : 'unavailable'
   }
 }
@@ -55,7 +80,9 @@ export async function shareFile(title: string, blob: Blob, filename: string): Pr
 export function saveFile(data: BlobPart, filename: string, type: string): void {
   const url = URL.createObjectURL(new Blob([data], { type }))
   const link = document.createElement('a')
-  link.href = url; link.download = filename; link.click()
+  link.href = url
+  link.download = filename
+  link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
@@ -64,11 +91,18 @@ export function openExternal(url: string): void {
   globalThis.open?.(url, '_blank', 'noopener,noreferrer')
 }
 
-export const mapsUrl = (query: string) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query)
+export const VENUE_MAPS_QUERY = 'District 1 Jubail'
+
+export const mapsUrl = (query = VENUE_MAPS_QUERY) =>
+  'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query)
 
 // Query-string demo switches (?demoPayment, ?demoMembership). Native: deep-link params or a debug menu.
 export function demoParam(name: string): string | null {
-  try { return new URLSearchParams(globalThis.location?.search || '').get(name) } catch { return null }
+  try {
+    return new URLSearchParams(globalThis.location?.search || '').get(name)
+  } catch {
+    return null
+  }
 }
 
 // Local photo picking. Returns an object URL the caller must release with releasePhoto.
@@ -78,4 +112,6 @@ export function readPhoto(file: File): { url: string } | { error: 'type' } {
   if (!photoRules.types.includes(file.type) || file.size > photoRules.maxBytes) return { error: 'type' }
   return { url: URL.createObjectURL(file) }
 }
-export const releasePhoto = (url: string | null) => { if (url) URL.revokeObjectURL(url) }
+export const releasePhoto = (url: string | null) => {
+  if (url) URL.revokeObjectURL(url)
+}

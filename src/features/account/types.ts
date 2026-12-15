@@ -3,8 +3,19 @@ import type { Account } from '../../domain/account'
 import type { Store } from '../../domain/types'
 import type { Lang } from '../../i18n'
 
-export const accountRoutes = ['my-profile', 'edit-profile', 'change-number', 'notifications', 'notification-settings', 'payments', 'language-settings', 'privacy', 'about', 'help'] as const
-export type AccountRoute = typeof accountRoutes[number]
+export const accountRoutes = [
+  'my-profile',
+  'edit-profile',
+  'change-number',
+  'notifications',
+  'notification-settings',
+  'payments',
+  'language-settings',
+  'privacy',
+  'about',
+  'help',
+] as const
+export type AccountRoute = (typeof accountRoutes)[number]
 
 // Everything the account screens need from the app shell. Navigation, persistence and
 // sign-in live in the shell; screens only render and call these intents.

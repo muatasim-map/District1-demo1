@@ -9,4 +9,14 @@ import { checkout } from './locales/en/checkout'
 import { games } from './locales/en/games'
 import { membership } from './locales/en/membership'
 
-export const en = { ...common, ...account, ...routes, ...onboarding, ...discover, ...booking, ...checkout, ...games, ...membership }
+export const en = {
+  ...common,
+  ...account,
+  ...routes,
+  ...onboarding,
+  ...discover,
+  ...booking,
+  ...checkout,
+  ...games,
+  ...membership,
+}

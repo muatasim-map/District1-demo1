@@ -9,4 +9,14 @@ import { checkout } from './locales/ar/checkout'
 import { games } from './locales/ar/games'
 import { membership } from './locales/ar/membership'
 
-export const ar = { ...common, ...account, ...routes, ...onboarding, ...discover, ...booking, ...checkout, ...games, ...membership }
+export const ar = {
+  ...common,
+  ...account,
+  ...routes,
+  ...onboarding,
+  ...discover,
+  ...booking,
+  ...checkout,
+  ...games,
+  ...membership,
+}

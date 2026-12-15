@@ -6,7 +6,8 @@ const at = (date: ISODate) => new Date(date + 'T12:00:00Z')
 export const formatDate = (date: ISODate, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat(intlLocale(), { timeZone: 'UTC', ...options }).format(at(date))
 
-export const longDate = (date: ISODate) => formatDate(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+export const longDate = (date: ISODate) =>
+  formatDate(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 export const dayMonth = (date: ISODate) => formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' })
 export const shortDate = (date: ISODate) => formatDate(date, { weekday: 'short', day: 'numeric', month: 'short' })
 export const compactDate = (date: ISODate) => formatDate(date, { day: 'numeric', month: 'short' })
@@ -17,9 +18,11 @@ export const shortMonthYear = (date: ISODate) => formatDate(date, { month: 'shor
 export const weekdayLong = (date: ISODate) => formatDate(date, { weekday: 'long' })
 export const weekdayShort = (date: ISODate) => formatDate(date, { weekday: 'short' })
 export const dayNumber = (date: ISODate) => String(Number(date.slice(8)))
+export const stampLabel = (stamp: string) => compactDate(stamp.slice(0, 10)) + ' · ' + ltr(stamp.slice(11, 16))
 
 export const mins = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3))
-export const hm = (value: number) => String(Math.floor((value + 1440) % 1440 / 60)).padStart(2, '0') + ':' + String((value + 1440) % 60).padStart(2, '0')
+export const hm = (value: number) =>
+  String(Math.floor(((value + 1440) % 1440) / 60)).padStart(2, '0') + ':' + String((value + 1440) % 60).padStart(2, '0')
 export const timeRange = (time: string, duration: number) => ltr(time + '–' + hm(mins(time) + duration))
 export const hours = (session: { time: string; duration: number }) => timeRange(session.time, session.duration)
 
@@ -38,11 +41,17 @@ export function maskedPhone(digits: string): string {
   const clean = digits.replace(/\D/g, '').slice(-9)
   return clean.length === 9 ? ltr('+966 ' + clean.slice(0, 2) + ' ••• ' + clean.slice(-4)) : ''
 }
-export function fullPhone(digits: string): string {
+export function fullPhone(digits: string, isolate = true): string {
   const clean = digits.replace(/\D/g, '').slice(-9)
-  return clean ? ltr('+966 ' + clean.slice(0, 2) + ' ' + clean.slice(2, 5) + ' ' + clean.slice(5)) : ''
+  if (!clean) return ''
+  const formatted = '+966 ' + clean.slice(0, 2) + ' ' + clean.slice(2, 5) + ' ' + clean.slice(5)
+  return isolate ? ltr(formatted) : formatted
 }
 export const groupPhone = (digits: string) => {
   const d = digits.replace(/\D/g, '').slice(0, 9)
-  return d.length > 5 ? d.slice(0, 2) + ' ' + d.slice(2, 5) + ' ' + d.slice(5) : d.length > 2 ? d.slice(0, 2) + ' ' + d.slice(2) : d
+  return d.length > 5
+    ? d.slice(0, 2) + ' ' + d.slice(2, 5) + ' ' + d.slice(5)
+    : d.length > 2
+      ? d.slice(0, 2) + ' ' + d.slice(2)
+      : d
 }

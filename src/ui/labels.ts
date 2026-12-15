@@ -5,12 +5,15 @@ import { GATES, PADEL_COURTS, courtNumber, footballSpace } from '../domain/venue
 import type { Sport } from '../domain/venue'
 import type { PaymentMethod, Session } from '../domain/types'
 
-export const sportName = (sport: Sport | string) => t('sport.name.' + (['padel', 'football', 'badminton'].includes(sport) ? sport : 'game'))
+export const sportName = (sport: Sport | string) =>
+  t('sport.name.' + (['padel', 'football', 'badminton'].includes(sport) ? sport : 'game'))
 export const sportTitle = (sport: Sport | string) => t('sport.title.' + sport)
-export const methodName = (id: PaymentMethod | string) => t('method.' + (['apple', 'mada', 'visa', 'mastercard'].includes(id) ? id : 'demo-card'))
+export const methodName = (id: PaymentMethod | string) =>
+  t('method.' + (['apple', 'mada', 'visa', 'mastercard'].includes(id) ? id : 'demo-card'))
 export const gateOf = (sport: Sport) => t('gate', { letter: GATES[sport] })
 export const courtLabel = (index: number) => t('court.label', { n: courtNumber(index) })
-export const padelCourtName = (index: number, short = false) => t('court.' + PADEL_COURTS[index] + (short && index === 0 ? 'Short' : ''))
+export const padelCourtName = (index: number, short = false) =>
+  t('court.' + PADEL_COURTS[index] + (short && index === 0 ? 'Short' : ''))
 export const formatLabel = (format: string) => t('format.' + format)
 export const slotLabel = (status: string) => t('slot.' + status)
 export const periodLabel = (period: string) => t(period === 'All times' ? 'period.all' : 'period.' + period)
@@ -28,7 +31,9 @@ export function spaceOf(session: Place, sport: Sport): string {
 export const spaceShort = (session: Place, sport: Sport) => spaceOf(session, sport).split(' · ')[0]
 // "Court 01 — Panoramic", used on tickets.
 export const spaceLine = (session: Place, sport: Sport) =>
-  sport === 'padel' ? courtLabel(session.court) + ' — ' + padelCourtName(session.court, true) : spaceOf(session, sport).replace(' · ', ' — ')
+  sport === 'padel'
+    ? courtLabel(session.court) + ' — ' + padelCourtName(session.court, true)
+    : spaceOf(session, sport).replace(' · ', ' — ')
 // "Padel — Court 01", "Football — North Pitch (7-a-side)".
 export function gameTitle(sport: Sport, session: Place) {
   const [place, detail] = spaceOf(session, sport).split(' · ')

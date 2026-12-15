@@ -1,148 +1,214 @@
 /* Native-feel PWA overlays & install card. Matches District 1 tokens. */
-.pwa-status-pill{
-  position:fixed;
-  top:max(10px,env(safe-area-inset-top));
-  left:50%;
-  transform:translateX(-50%);
-  z-index:60;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:7px 13px;
-  border-radius:999px;
-  font-size:.72rem;
-  font-weight:600;
-  white-space:nowrap;
-  pointer-events:none;
-  backdrop-filter:blur(16px) saturate(1.2);
-  -webkit-backdrop-filter:blur(16px) saturate(1.2);
-  box-shadow:0 8px 24px #00000073;
-  animation:pwa-pill-in 200ms cubic-bezier(.2,0,0,1) both;
+.pwa-status-pill {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: 0 8px 24px #00000073;
+  animation: pwa-pill-in 200ms cubic-bezier(0.2, 0, 0, 1) both;
 }
-.pwa-status-pill.offline{background:#181d1be8;border:1px solid #fbbf2466;color:#fde68a}
-.pwa-status-pill.online{background:#11261ae8;border:1px solid #34d39966;color:#a7f3d0}
-
-.pwa-update-toast{
-  position:fixed;
-  bottom:max(16px,env(safe-area-inset-bottom));
-  left:50%;
-  transform:translateX(-50%);
-  z-index:60;
-  width:min(calc(100% - 32px),428px);
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:10px 12px 10px 14px;
-  border-radius:14px;
-  background:#141b17f0;
-  border:1px solid #4c6536;
-  color:#f5f5f5;
-  backdrop-filter:blur(18px) saturate(1.25);
-  -webkit-backdrop-filter:blur(18px) saturate(1.25);
-  box-shadow:0 12px 32px #0000008c;
-  animation:pwa-toast-in 220ms cubic-bezier(.2,0,0,1) both;
+.pwa-status-pill.offline {
+  background: #181d1be8;
+  border: 1px solid #fbbf2466;
+  color: #fde68a;
 }
-.pwa-update-toast.above-nav{bottom:calc(72px + env(safe-area-inset-bottom))}
-.pwa-toast-icon{color:var(--lime);flex:none}
-.pwa-toast-label{flex:1;min-width:0;font-size:.8rem;font-weight:600}
-.pwa-toast-action{
-  min-height:34px;
-  padding:0 13px;
-  border-radius:999px;
-  background:var(--lime);
-  color:#10150a;
-  font-size:.75rem;
-  font-weight:750;
-  flex:none;
-}
-.pwa-toast-close{
-  width:32px;
-  height:32px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:transparent;
-  color:#a2a9ab;
-  flex:none;
+.pwa-status-pill.online {
+  background: #11261ae8;
+  border: 1px solid #34d39966;
+  color: #a7f3d0;
 }
 
-.pwa-install-banner{
-  margin-top:14px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:11px 10px 11px 12px;
-  border-radius:14px;
-  background:linear-gradient(125deg,#12241a,#15191b 70%);
-  border:1px solid #304434;
+.pwa-update-toast {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(calc(100% - 32px), 428px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 14px;
+  background: #141b17f0;
+  border: 1px solid #4c6536;
+  color: #f5f5f5;
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow: 0 12px 32px #0000008c;
+  animation: pwa-toast-in 220ms cubic-bezier(0.2, 0, 0, 1) both;
 }
-.pwa-install-icon{
-  width:38px;
-  height:38px;
-  border-radius:10px;
-  background:#0f2017;
-  border:1px solid #3c5439;
-  display:grid;
-  place-items:center;
-  flex:none;
+.pwa-update-toast.above-nav {
+  bottom: calc(72px + env(safe-area-inset-bottom));
 }
-.pwa-install-copy{flex:1;min-width:0;display:grid;gap:2px}
-.pwa-install-copy strong{font-size:.82rem;font-weight:700;color:#f5f5f5}
-.pwa-install-copy span{font-size:.7rem;line-height:1.35;color:var(--muted)}
-.pwa-install-cta{
-  min-height:36px;
-  padding:0 12px;
-  border-radius:999px;
-  background:var(--lime);
-  color:#10150a;
-  font-size:.74rem;
-  font-weight:750;
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  white-space:nowrap;
-  flex:none;
+.pwa-toast-icon {
+  color: var(--lime);
+  flex: none;
 }
-.pwa-install-close{
-  width:32px;
-  height:32px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:transparent;
-  color:#9ea8a2;
-  flex:none;
+.pwa-toast-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
-
-.pwa-ios-intro,.pwa-ios-note{margin:0;font-size:.85rem;line-height:1.5;color:var(--d1-on-surface-variant)}
-.pwa-ios-note{font-size:.78rem}
-.pwa-ios-steps{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.pwa-ios-steps li{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:12px;
-  border-radius:12px;
-  background:var(--d1-surface-low);
-  border:1px solid var(--d1-outline-variant);
-  font-size:.85rem;
-  line-height:1.45;
+.pwa-toast-action {
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #10150a;
+  font-size: 0.75rem;
+  font-weight: 750;
+  flex: none;
 }
-.pwa-ios-badge{
-  width:34px;
-  height:34px;
-  border-radius:10px;
-  display:grid;
-  place-items:center;
-  background:#132719;
-  border:1px solid #3c5439;
-  color:var(--lime);
-  flex:none;
+.pwa-toast-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: #a2a9ab;
+  flex: none;
 }
 
-@keyframes pwa-pill-in{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
-@keyframes pwa-toast-in{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.pwa-install-banner {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 10px 11px 12px;
+  border-radius: 14px;
+  background: linear-gradient(125deg, #12241a, #15191b 70%);
+  border: 1px solid #304434;
+}
+.pwa-install-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #0f2017;
+  border: 1px solid #3c5439;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.pwa-install-copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.pwa-install-copy strong {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f5f5f5;
+}
+.pwa-install-copy span {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.pwa-install-cta {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #10150a;
+  font-size: 0.74rem;
+  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex: none;
+}
+.pwa-install-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: #9ea8a2;
+  flex: none;
+}
 
-@media (prefers-reduced-motion:reduce){
-  .pwa-status-pill,.pwa-update-toast{animation:none}
+.pwa-ios-intro,
+.pwa-ios-note {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--d1-on-surface-variant);
+}
+.pwa-ios-note {
+  font-size: 0.78rem;
+}
+.pwa-ios-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.pwa-ios-steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--d1-surface-low);
+  border: 1px solid var(--d1-outline-variant);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.pwa-ios-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #132719;
+  border: 1px solid #3c5439;
+  color: var(--lime);
+  flex: none;
+}
+
+@keyframes pwa-pill-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes pwa-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-status-pill,
+  .pwa-update-toast {
+    animation: none;
+  }
 }
